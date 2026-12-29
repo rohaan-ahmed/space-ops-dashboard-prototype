@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Operations Watch Floor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="prototype-banner" role="note" style="background:#7a2e0e;color:#fff;text-align:center;padding:8px 16px;font-weight:600;">Non-operational prototype. Synthetic and public data only. Personal project, not affiliated with any operational system.</div>
+    <header class="header">
+        <div class="header-left">
+            <h1>Space Operations Watch Floor Dashboard</h1>
+        </div>
+        <div class="header-right">
+            <div class="header-time">
+                <div class="time-display">
+                    <span class="time-label">Current Time</span>
+                    <span id="current-time" class="time-value">--:--:--</span>
+                </div>
+                <div class="time-display">
+                    <span class="time-label">Last Updated</span>
+                    <span id="last-updated" class="time-value">--:--:--</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-secondary">Refresh Data</button>
+                <button id="reset-layout-btn" class="btn btn-secondary">Reset Layout</button>
+                <button id="generate-brief-btn" class="btn btn-primary">Generate Morning Brief</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="column column-left">
+            <section id="space-weather" class="card">
+                <div class="card-header">
+                    <h2>Space Weather</h2>
+                    <span class="status-badge" id="space-weather-status"></span>
+                </div>
+                <div class="card-body" id="space-weather-content"></div>
+            </section>
+
+            <section id="system-status" class="card">
+                <div class="card-header">
+                    <h2>System Status</h2>
+                </div>
+                <div class="card-body" id="system-status-content"></div>
+            </section>
+
+            <section id="requests-status" class="card">
+                <div class="card-header">
+                    <h2>CCIR / SSR / RFI Status</h2>
+                </div>
+                <div class="card-filters">
+                    <label class="filter-toggle">
+                        <input type="checkbox" id="filter-time-sensitive">
+                        <span>Show time-sensitive only</span>
+                    </label>
+                    <label class="filter-toggle">
+                        <input type="checkbox" id="filter-commander-decision">
+                        <span>Show items requiring commander decision</span>
+                    </label>
+                </div>
+                <div class="card-body" id="requests-status-content"></div>
+            </section>
+        </div>
+
+        <div class="column column-right">
+            <section id="recent-events" class="card">
+                <div class="card-header">
+                    <h2>Recent Events</h2>
+                </div>
+                <div class="card-body" id="recent-events-content"></div>
+            </section>
+
+            <section id="ops-support" class="card">
+                <div class="card-header">
+                    <h2>Current Ongoing Operations Support</h2>
+                    <span class="status-badge" id="ops-support-status"></span>
+                </div>
+                <div class="card-body" id="ops-support-content"></div>
+            </section>
+
+            <section id="morning-brief" class="card card-brief">
+                <div class="card-header">
+                    <h2>Morning Brief Output</h2>
+                    <button id="copy-brief-btn" class="btn btn-small" style="display: none;">Copy to Clipboard</button>
+                </div>
+                <div class="card-body" id="morning-brief-content">
+                    <p class="placeholder-text">Click "Generate Morning Brief" to create the daily briefing.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Detail View</h3>
+                <button id="modal-close" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
